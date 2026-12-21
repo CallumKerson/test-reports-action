@@ -1,7 +1,7 @@
 amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
-min_hk_version = "2.11.1"
+min_hk_version = "2.18.0"
 
 // mise verifies its lockfile and sidecar locks by digest, so formatting them breaks `mise install --locked`.
 // tombi formats TOML and rumdl owns Markdown, so .oxfmtrc.json leaves both to them.
@@ -10,7 +10,7 @@ min_hk_version = "2.11.1"
 exclude = List(".config/mise.lock", ".config/mise/locks", "package-lock.json", "dist", "badges", "CHANGELOG.md", "LICENSE")
 
 local linters = new Mapping<String, Step> {
-    ["jactionlint"] = Builtins.jactionlint
+    ["arbitre"] = Builtins.arbitre
     ["rumdl"] = Builtins.rumdl
     ["oxfmt"] = (Builtins.oxfmt) {
         check = "oxfmt --no-error-on-unmatched-pattern --check {{ files }}"
