@@ -221,6 +221,7 @@ describe('summary.ts', () => {
       await writeSummary(reports, 1)
 
       const full = renderSummary(reports, 'full')
+
       expect(Buffer.byteLength(full)).toBeGreaterThan(maxSummaryBytes)
       expect(uploadFullSummary).toHaveBeenCalledWith(full, 1)
       expect(written()).toBe(

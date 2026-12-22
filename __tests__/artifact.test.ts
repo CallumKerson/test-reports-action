@@ -38,13 +38,16 @@ describe('artifact.ts', () => {
       await expect(readFile(file, 'utf8')).resolves.toContain(
         '<title>Test results</title></head>\n<body>\n<h2>Results</h2>\n</body>'
       )
+
       return { id: 7 }
     })
 
     const url = await uploadFullSummary('<h2>Results</h2>', 3)
 
     expect(url).toBe('https://github.com/octo/app/actions/runs/42/artifacts/7')
+
     const [[name, [file], root, options]] = uploadArtifact.mock.calls
+
     expect(name).toBe('test-results-test.html')
     expect(path.basename(file)).toBe(name)
     expect(root).toBe(path.dirname(file))
