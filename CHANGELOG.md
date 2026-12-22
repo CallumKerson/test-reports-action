@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/CallumKerson/test-reports-action/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* rebuild dist in every PR and release dependency updates ([#172](https://github.com/CallumKerson/test-reports-action/issues/172)) ([5a4eb8c](https://github.com/CallumKerson/test-reports-action/commit/5a4eb8c0497b3ff8055a4c8a9f1a1ee70a8a27fa))
+
 ## [0.3.0](https://github.com/CallumKerson/test-reports-action/compare/v0.2.1...v0.3.0) (2026-11-24)
 
 
