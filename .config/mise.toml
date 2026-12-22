@@ -3,7 +3,7 @@
 arbitre = "3.1.0"
 aube = "v2.11.3"
 hk = "2.18.0"
-node = "24.21.0"
+node = "24.24.0"
 "npm:oxlint" = { depends = "aube", "version" = "1.94.0" }
 # oxlint runs tsgolint for its type-aware rules
 "npm:oxlint-tsgolint" = { depends = "aube", "version" = "7.0.2009" }
