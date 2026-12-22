@@ -20,7 +20,7 @@ permissions:
 steps:
   - uses: actions/checkout@v7
   - run: go test -json ./... > results.gotest.json
-  - uses: CallumKerson/test-reports-action@v0.3.1
+  - uses: CallumKerson/test-reports-action@v0.3.2
     if: ${{ !cancelled() }}
 ```
 

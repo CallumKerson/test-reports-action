@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/CallumKerson/test-reports-action/compare/v0.3.1...v0.3.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#192](https://github.com/CallumKerson/test-reports-action/issues/192)) ([b8435df](https://github.com/CallumKerson/test-reports-action/commit/b8435df95ea97facf5d0f6df4250e58180434c4b))
+
 ## [0.3.1](https://github.com/CallumKerson/test-reports-action/compare/v0.3.0...v0.3.1) (2026-12-22)
 
 
