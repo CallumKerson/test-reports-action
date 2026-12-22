@@ -8,7 +8,7 @@ node = "24.24.0"
 # oxlint runs tsgolint for its type-aware rules
 "npm:oxlint-tsgolint" = { depends = "aube", "version" = "7.0.2009" }
 oxfmt = { depends = "aube", "version" = "0.83.0" }
-rumdl = "v0.2.79"
+rumdl = "v0.4.2"
 # arbitre runs shellcheck over workflow run: scripts
 shellcheck = "0.11.0"
 tombi = "1.12.0"
