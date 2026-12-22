@@ -1,4 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>CallumKerson/renovate-config#v1.5.0"]
+  "extends": ["github>CallumKerson/renovate-config#v1.5.0"],
+  "gitIgnoredAuthors": [
+    "337474389+callumkerson-release[bot]@users.noreply.github.com"
+  ],
+  "packageRules": [
+    {
+      "description": "Runtime dependencies are bundled into dist/, so updating them must cut a release",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Lock file maintenance updates the bundled transitive dependencies, security fixes included, so must cut a release",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "semanticCommitType": "fix"
+    }
+  ]
 }

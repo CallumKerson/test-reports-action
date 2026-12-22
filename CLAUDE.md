@@ -34,7 +34,7 @@ Linters are also wired to git hooks through `.config/hk.pkl`.
 
 This is a JavaScript GitHub Action, defined by `action.yaml`.
 GitHub runs the committed `dist/index.js`, never `src/` directly.
-On `main`, `dist/` is the latest release's build, not a build of `main`.
+`dist/` is always a fresh build of `src/`, on `main` and in every pull request.
 
 - `src/index.ts` - Entry point, which only calls `run()`
 - `src/main.ts` - `run()`, which finds and parses the reports, writes the
@@ -55,11 +55,17 @@ On `main`, `dist/` is the latest release's build, not a build of `main`.
 
 ### Constraints that must not be broken
 
-- **Never commit `dist/`.**
-  The release workflow in `.github/workflows/main.yaml` rebuilds it on the
-  release-please PR, so it ships together with the version bump and changelog.
-  The `check-dist` workflow fails any other PR that changes `dist/`, and checks
-  that the release PR's `dist/` matches `src/`.
+- **Never edit `dist/` by hand.**
+  hk's `dist` step rebuilds and stages it on every commit, and its check fails
+  when it isn't a fresh build. `mise run package` rebuilds it.
+  Renovate can't run the build, so `.github/workflows/renovate-dist.yaml` does it
+  on `renovate/*` pull requests and pushes the result as the release GitHub App.
+  `gitIgnoredAuthors` in `.github/renovate.json` holds that app's commit email,
+  so Renovate keeps updating the branch.
+- **Updates to bundled dependencies must cut a release.**
+  Users pin a release, so a fix in a dependency only reaches them in a new one.
+  `.github/renovate.json` titles runtime dependency updates and lock file
+  maintenance `fix(deps)`, which release-please releases.
 - **`dist/` must be machine independent and readable.**
   tsdown writes each bundled module's path into `dist/index.js` and its
   sourcemap. `AUBE_NODE_LINKER=hoisted` in `.config/mise.toml` installs a flat

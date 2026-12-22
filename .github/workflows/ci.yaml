@@ -28,12 +28,8 @@ jobs:
         uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
       # Keep going when one check fails, so every check writes its report
       - run: mise run --continue-on-error ci
-      # Committed dist/ is the last release's build, so report with this
-      # branch's code instead. That build is only in the workspace, so this
-      # step needs ./ rather than the self-repository $/, which loads the
-      # committed dist/
-      - if: ${{ !cancelled() }}
-        run: mise run package
+      # hk's dist step fails the ci task when dist/ is not a fresh build, and
+      # leaves a fresh one in the workspace, which ./ runs
       - name: Report hk and vitest results with this action
         if: ${{ !cancelled() }}
         uses: ./
@@ -54,12 +50,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install tooling
-        uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca # v5.1.1
-      - run: mise run package
       - name: Write a passing report
         run: ./.github/scripts/write-matrix-report.sh
-      # ./ runs the build from the step above, as in the ci job
       - uses: ./
       - name: Check the status is named after the matrix leg
         env:
