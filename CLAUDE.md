@@ -58,10 +58,13 @@ GitHub runs the committed `dist/index.js`, never `src/` directly.
 - **Never edit `dist/` by hand.**
   hk's `dist` step rebuilds and stages it on every commit, and its check fails
   when it isn't a fresh build. `mise run package` rebuilds it.
-  Renovate can't run the build, so `.github/workflows/renovate-dist.yaml` does it
+  Renovate can't run the build, so `.github/workflows/rebuild-dist.yaml` does it
   on `renovate/*` pull requests and pushes the result as the release GitHub App.
   `gitIgnoredAuthors` in `.github/renovate.json` holds that app's commit email,
   so Renovate keeps updating the branch.
+  Pull requests that each pass CI can still leave `main` stale when they merge
+  one after the other, so on `main` the workflow opens a
+  `fix(deps): rebuild dist` pull request that merges itself.
 - **Updates to bundled dependencies must cut a release.**
   Users pin a release, so a fix in a dependency only reaches them in a new one.
   `.github/renovate.json` titles runtime dependency updates and lock file
