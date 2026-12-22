@@ -68,6 +68,7 @@ describe('main.ts', () => {
     await run()
 
     expect(findReports).toHaveBeenCalledWith(workspace)
+
     const reports = [
       {
         cases: [{ durationMs: 0, name: 'a', status: 'passed', suite: 's' }],
@@ -75,6 +76,7 @@ describe('main.ts', () => {
         path: 'unit.junit.xml'
       }
     ]
+
     expect(writeSummary).toHaveBeenCalledWith(reports, 7)
     expect(getInput).toHaveBeenCalledWith('token', { required: true })
     expect(setStatuses).toHaveBeenCalledWith('token', reports, '')
@@ -154,6 +156,7 @@ describe('main.ts', () => {
     expect(error).toHaveBeenCalledWith(
       'Could not parse bad.junit.xml: not a JUnit report: no <testsuite> element'
     )
+
     const reports = [
       {
         cases: [
@@ -175,6 +178,7 @@ describe('main.ts', () => {
         path: 'good.junit.xml'
       }
     ]
+
     expect(writeSummary).toHaveBeenCalledWith(reports, 7)
     expect(setStatuses).toHaveBeenCalledWith('token', reports, '')
     expect(setFailed).toHaveBeenCalledWith('1 report could not be parsed')

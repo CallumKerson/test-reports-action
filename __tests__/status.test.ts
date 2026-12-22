@@ -55,12 +55,14 @@ describe('status.ts', () => {
     )
 
     expect(getOctokit).toHaveBeenCalledWith('token')
+
     const common = {
       owner: 'octo',
       repo: 'app',
       sha: 'merge-sha',
       target_url: 'https://github.com/octo/app/actions/runs/42'
     }
+
     expect(createCommitStatus.mock.calls).toStrictEqual([
       [
         {
