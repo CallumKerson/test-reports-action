@@ -1,7 +1,7 @@
 [tools]
 "aqua:owenlamont/ryl" = "0.30.1"
 arbitre = "3.1.0"
-aube = "v2.11.3"
+aube = "v2.12.0"
 hk = "2.18.0"
 node = "24.21.0"
 "npm:oxlint" = { depends = "aube", "version" = "1.94.0" }
