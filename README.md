@@ -1,7 +1,6 @@
 # Test Reports Action
 
 ![CI](https://github.com/CallumKerson/test-reports-action/actions/workflows/ci.yaml/badge.svg)
-![Check dist/](https://github.com/CallumKerson/test-reports-action/actions/workflows/check-dist.yaml/badge.svg)
 ![Coverage](./badges/coverage.svg)
 
 An opinionated test reporter for GitHub Actions.
@@ -113,16 +112,15 @@ before any `mise run` task when `package.json` or `package-lock.json` change.
 | `mise run test`         | Runs the unit tests with coverage                   |
 | `mise run typecheck`    | Type checks the action source                       |
 | `mise run package`      | Bundles the action into `dist/`                     |
-| `mise run check-dist`   | Checks `dist/` is a fresh build of `src/`           |
 | `mise run local-action` | Runs the action locally with inputs from `.env`     |
 | `mise run check`        | Lints changed files (`check-all` for every file)    |
 | `mise run fix`          | Fixes changed files (`fix-all` for every file)      |
 | `mise run all`          | Fixes, type checks and tests everything             |
 | `mise run ci`           | Runs the same checks as CI                          |
 
-`dist/index.js` is what GitHub runs, and on `main` it is always the latest
-release's build. Don't commit `dist/`: the release PR rebuilds and commits it,
-and CI fails if any other PR changes it.
+`dist/index.js` is what GitHub runs, so `dist/` is always a fresh build of
+`src/`. The git hooks rebuild and stage it on every commit, a workflow rebuilds
+it on Renovate's PRs, and CI fails when it is out of date.
 
 For `local-action`, copy [`.env.example`](./.env.example) to `.env` and set the
 inputs there.
@@ -135,6 +133,7 @@ their tools or editors only look for at the root: `tsconfig.json`,
 
 Releases are made with [release-please](https://github.com/googleapis/release-please)
 from [conventional commits](https://www.conventionalcommits.org).
-Every push to `main` updates a release PR with the next version and changelog,
-and the release workflow commits a fresh build of `dist/` to it.
+Every push to `main` updates a release PR with the next version and changelog.
+Updates to runtime dependencies and lock file maintenance count as fixes, as
+`dist/` bundles them.
 Merging the release PR tags the release, as in `v0.2.0`.
