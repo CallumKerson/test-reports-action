@@ -12,7 +12,7 @@ rumdl = "v0.2.79"
 # arbitre runs shellcheck over workflow run: scripts
 shellcheck = "0.11.0"
 tombi = "1.12.0"
-typos = "1.50.3"
+typos = "1.53.0"
 
 [env]
 # rolldown writes each bundled module's path into dist/index.js and its
