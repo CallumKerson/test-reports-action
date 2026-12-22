@@ -10,7 +10,7 @@ node = "24.24.0"
 oxfmt = { depends = "aube", "version" = "0.83.0" }
 rumdl = "v0.4.2"
 # arbitre runs shellcheck over workflow run: scripts
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 tombi = "1.12.0"
 typos = "1.53.0"
 
