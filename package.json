@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@github/local-action": "7.0.1",
-    "@types/node": "25.9.13",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "knip": "6.56.2",
     "make-coverage-badge": "1.2.0",
