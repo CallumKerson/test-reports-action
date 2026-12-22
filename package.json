@@ -1,6 +1,6 @@
 {
   "name": "test-reports-action",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "An opinionated test reporter for GitHub Actions",
   "keywords": [
