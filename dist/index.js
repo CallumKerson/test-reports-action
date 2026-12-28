@@ -22369,7 +22369,7 @@ const HTML_PATTERNS = [
 	{
 		id: "html-inline-event-handler",
 		description: "Inline event handler attributes: onclick=, onerror=, onload=, etc.",
-		pattern: /\bon\w{1,30}\s*=/i
+		pattern: /(?:^|[\s"'/<]|&(?:quot|apos|sol);?)on\w{1,30}\s*=/i
 	},
 	{
 		id: "html-entity-obfuscated-script",
@@ -22545,12 +22545,12 @@ const SVG_PATTERNS = [
 	{
 		id: "svg-event-handler",
 		description: "SVG-specific event handler attributes: onload=, onerror=, onactivate=, etc.",
-		pattern: /\bon(?:load|error|activate|begin|end|repeat|focus|blur|click|mouse\w{1,20}|key\w{1,20})\s*=/i
+		pattern: /(?:^|[\s"'/<]|&(?:quot|apos|sol);?)on(?:load|error|activate|begin|end|repeat|focus|blur|click|mouse\w{1,20}|key\w{1,20})\s*=/i
 	},
 	{
 		id: "svg-handler-generic",
 		description: "Generic on* handler catch-all for SVG attributes",
-		pattern: /\bon\w{1,30}\s*=/i
+		pattern: /(?:^|[\s"'/<]|&(?:quot|apos|sol);?)on\w{1,30}\s*=/i
 	},
 	{
 		id: "svg-filter-feimage",
@@ -24088,8 +24088,10 @@ function getRawContent$1(arr, options, depth = 0) {
 	for (let i = 0; i < arr.length; i++) {
 		const item = arr[i];
 		const tagName = propName(item);
-		if (tagName === options.textNodeName) content += valToStr(item[tagName]);
-		else if (tagName === options.cdataPropName) content += item[tagName][0][options.textNodeName];
+		if (tagName === options.textNodeName) {
+			if (item[tagName] === void 0 || item[tagName] === null) continue;
+			content += valToStr(item[tagName]);
+		} else if (tagName === options.cdataPropName) content += item[tagName][0][options.textNodeName];
 		else if (tagName === options.commentPropName) content += item[tagName][0][options.textNodeName];
 		else if (tagName && tagName[0] === "?") continue;
 		else if (tagName) {
@@ -24255,7 +24257,7 @@ function Builder(options) {
 * Returns '1.0' if no declaration is found.
 */
 function detectXmlVersionFromObj(jObj, options) {
-	const decl = jObj["?xml"];
+	const decl = jObj && jObj["?xml"];
 	if (decl && typeof decl === "object") {
 		if (options.attributesGroupName && decl[options.attributesGroupName]) {
 			const v = decl[options.attributesGroupName][options.attributeNamePrefix + "version"];
@@ -24269,7 +24271,7 @@ function detectXmlVersionFromObj(jObj, options) {
 Builder.prototype.build = function(jObj) {
 	if (this.options.preserveOrder) return toXml(jObj, this.options);
 	else {
-		if (Array.isArray(jObj) && this.options.arrayNodeName && this.options.arrayNodeName.length > 1) jObj = { [this.options.arrayNodeName]: jObj };
+		if (Array.isArray(jObj) && this.options.arrayNodeName) jObj = { [this.options.arrayNodeName]: jObj };
 		const matcher = new Matcher();
 		const xmlVersion = detectXmlVersionFromObj(jObj, this.options);
 		const qNameValidator = createValidator("qName", { xmlVersion });
@@ -24284,7 +24286,9 @@ Builder.prototype.j2x = function(jObj, level, matcher, qNameValidator) {
 	const isCurrentStopNode = this.checkStopNode(matcher);
 	for (let key in jObj) {
 		if (!Object.prototype.hasOwnProperty.call(jObj, key)) continue;
-		const resolvedKey = key === this.options.textNodeName || key === this.options.cdataPropName || key === this.options.commentPropName || this.options.attributesGroupName && key === this.options.attributesGroupName || this.isAttribute(key) ? key : resolveName(key, false, this.options, matcher, qNameValidator);
+		const value = jObj[key];
+		const canBeAttribute = value === null || typeof value !== "object";
+		const resolvedKey = key === this.options.textNodeName || key === this.options.cdataPropName || key === this.options.commentPropName || this.options.attributesGroupName && key === this.options.attributesGroupName || canBeAttribute && this.isAttribute(key) ? key : resolveName(key, false, this.options, matcher, qNameValidator);
 		if (typeof jObj[key] === "undefined") {
 			if (this.isAttribute(key)) val += "";
 		} else if (jObj[key] === null) {
@@ -24320,9 +24324,10 @@ Builder.prototype.j2x = function(jObj, level, matcher, qNameValidator) {
 			for (let j = 0; j < arrLen; j++) {
 				const item = jObj[key][j];
 				if (typeof item === "undefined") {} else if (item === null) {
-					if (resolvedKey[0] === "?") val += this.indentate(level) + "<" + resolvedKey + "?" + this.tagEndChar;
-					else val += this.indentate(level) + "<" + resolvedKey + "/" + this.tagEndChar;
-				} else if (typeof item === "object") {
+					const nullTag = this.indentate(level) + "<" + resolvedKey + (resolvedKey[0] === "?" ? "?" : "/") + this.tagEndChar;
+					if (this.options.oneListGroup) val += nullTag;
+					else listTagVal += nullTag;
+				} else if (typeof item === "object" && !(item instanceof Date)) {
 					if (this.options.oneListGroup) {
 						matcher.push(resolvedKey);
 						const result = this.j2x(item, level + 1, matcher, qNameValidator);
@@ -24352,8 +24357,10 @@ Builder.prototype.j2x = function(jObj, level, matcher, qNameValidator) {
 			const Ks = Object.keys(jObj[key]);
 			const L = Ks.length;
 			for (let j = 0; j < L; j++) {
+				const attrValue = jObj[key][Ks[j]];
+				if (attrValue == null) continue;
 				const resolvedAttr = resolveName(Ks[j], true, this.options, matcher, qNameValidator);
-				attrStr += this.buildAttrPairStr(resolvedAttr, valToStr(jObj[key][Ks[j]]), isCurrentStopNode);
+				attrStr += this.buildAttrPairStr(resolvedAttr, valToStr(attrValue), isCurrentStopNode);
 			}
 		} else val += this.processTextOrObjNode(jObj[key], resolvedKey, level, matcher, qNameValidator);
 	}
@@ -24411,13 +24418,21 @@ Builder.prototype.buildRawContent = function(obj, depth = 0) {
 	if (this.options.maxNestedTags && depth >= this.options.maxNestedTags) throw new Error("Maximum nested tags exceeded");
 	if (typeof obj === "string") return obj;
 	if (typeof obj !== "object" || obj === null) return String(obj);
-	if (obj[this.options.textNodeName] !== void 0) return obj[this.options.textNodeName];
+	if (obj[this.options.textNodeName] !== void 0) {
+		const text = obj[this.options.textNodeName];
+		return text === null ? "" : valToStr(text);
+	}
 	let content = "";
 	for (let key in obj) {
 		if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
 		if (this.isAttribute(key)) continue;
 		if (this.options.attributesGroupName && key === this.options.attributesGroupName) continue;
 		const value = obj[key];
+		if (value === void 0) continue;
+		if (value === null && key !== this.options.textNodeName) {
+			content += `<${key}/>`;
+			continue;
+		}
 		if (key === this.options.textNodeName) content += value;
 		else if (Array.isArray(value)) {
 			for (let item of value) if (typeof item === "string" || typeof item === "number") content += `<${key}>${item}</${key}>`;
