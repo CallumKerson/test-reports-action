@@ -1,3 +1,5 @@
+/* istanbul ignore file */
+/* istanbul ignore file */
 import { createRequire } from "node:module";
 import * as os from "os";
 import os$1, { EOL as EOL$1 } from "os";
@@ -2928,30 +2930,30 @@ var require_llhttp_simd_wasm = /* @__PURE__ */ __commonJSMin(((exports, module) 
 }));
 // node_modules/undici/lib/web/fetch/constants.js
 var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const corsSafeListedMethods = [
+	const corsSafeListedMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"POST"
-	];
+	]);
 	const corsSafeListedMethodsSet = new Set(corsSafeListedMethods);
-	const nullBodyStatus = [
+	const nullBodyStatus = /** @type {const} */ ([
 		101,
 		204,
 		205,
 		304
-	];
-	const redirectStatus = [
+	]);
+	const redirectStatus = /** @type {const} */ ([
 		301,
 		302,
 		303,
 		307,
 		308
-	];
+	]);
 	const redirectStatusSet = new Set(redirectStatus);
 	/**
 	* @see https://fetch.spec.whatwg.org/#block-bad-port
 	*/
-	const badPorts = [
+	const badPorts = /** @type {const} */ ([
 		"1",
 		"7",
 		"9",
@@ -3034,12 +3036,12 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"6679",
 		"6697",
 		"10080"
-	];
+	]);
 	const badPortsSet = new Set(badPorts);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policies
 	*/
-	const referrerPolicy = [
+	const referrerPolicy = /** @type {const} */ ([
 		"",
 		"no-referrer",
 		"no-referrer-when-downgrade",
@@ -3049,63 +3051,63 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"origin-when-cross-origin",
 		"strict-origin-when-cross-origin",
 		"unsafe-url"
-	];
+	]);
 	const referrerPolicySet = new Set(referrerPolicy);
-	const requestRedirect = [
+	const requestRedirect = /** @type {const} */ ([
 		"follow",
 		"manual",
 		"error"
-	];
-	const safeMethods = [
+	]);
+	const safeMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"OPTIONS",
 		"TRACE"
-	];
+	]);
 	const safeMethodsSet = new Set(safeMethods);
-	const requestMode = [
+	const requestMode = /** @type {const} */ ([
 		"navigate",
 		"same-origin",
 		"no-cors",
 		"cors"
-	];
-	const requestCredentials = [
+	]);
+	const requestCredentials = /** @type {const} */ ([
 		"omit",
 		"same-origin",
 		"include"
-	];
-	const requestCache = [
+	]);
+	const requestCache = /** @type {const} */ ([
 		"default",
 		"no-store",
 		"reload",
 		"no-cache",
 		"force-cache",
 		"only-if-cached"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#request-body-header-name
 	*/
-	const requestBodyHeader = [
+	const requestBodyHeader = /** @type {const} */ ([
 		"content-encoding",
 		"content-language",
 		"content-location",
 		"content-type",
 		"content-length"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#enumdef-requestduplex
 	*/
-	const requestDuplex = ["half"];
+	const requestDuplex = /** @type {const} */ (["half"]);
 	/**
 	* @see http://fetch.spec.whatwg.org/#forbidden-method
 	*/
-	const forbiddenMethods = [
+	const forbiddenMethods = /** @type {const} */ ([
 		"CONNECT",
 		"TRACE",
 		"TRACK"
-	];
+	]);
 	const forbiddenMethodsSet = new Set(forbiddenMethods);
-	const subresource = [
+	const subresource = /** @type {const} */ ([
 		"audio",
 		"audioworklet",
 		"font",
@@ -3118,7 +3120,7 @@ var require_constants$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"video",
 		"xslt",
 		""
-	];
+	]);
 	module.exports = {
 		subresource,
 		forbiddenMethods,
@@ -3845,6 +3847,7 @@ var require_util$10 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"sha512"
 		];
 		supportedHashes = crypto.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
+		/* c8 ignore next 3 */
 	} catch {}
 	function responseURL(response) {
 		const urlList = response.urlList;
@@ -14387,6 +14390,7 @@ var require_frame = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let bufIdx = BUFFER_SIZE;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {
 		crypto = { randomFillSync: function randomFillSync(buffer, _offset, _size) {
 			for (let i = 0; i < buffer.length; ++i) buffer[i] = Math.random() * 255 | 0;
@@ -14464,6 +14468,7 @@ var require_connection = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let crypto;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {}
 	/**
 	* @see https://websockets.spec.whatwg.org/#concept-websocket-establish
@@ -17849,6 +17854,7 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTo
 					masked = masked.slice(m.end + 1);
 					continue;
 				}
+				/* c8 ignore stop */
 			}
 			let dropsEmpties = dropEmpties && !m.post.length && !pre;
 			for (let d = 0; dropsEmpties && d < acc.length; d++) if (acc[d]) dropsEmpties = false;
@@ -18287,7 +18293,9 @@ var AST = class {
 				continue;
 			}
 			/* c8 ignore stop */
-			if (!opt.noext && isExtglobType(c) && str.charAt(i) === "(" && (extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
+			if (!opt.noext && isExtglobType(c) && str.charAt(i) === "(" && 
+			/* c8 ignore start - the maxDepth is sufficient here */
+			(extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
 				const depthAdd = ast && ast.#canAdoptType(c) ? 0 : 1;
 				part.push(acc);
 				acc = "";
@@ -19067,6 +19075,7 @@ var Minimatch = class {
 		if (fi === fl && pi === pl) return true;
 		else if (fi === fl) return partial;
 		else if (pi === pl) return fi === fl - 1 && file[fi] === "";
+		/* c8 ignore start */
 		else throw new Error("wtf?");
 		/* c8 ignore stop */
 	}
@@ -19131,6 +19140,7 @@ var Minimatch = class {
 		if (this.negate) re = "^(?!" + re + ").+$";
 		try {
 			this.regexp = new RegExp(re, [...flags].join(""));
+			/* c8 ignore start */
 		} catch {
 			this.regexp = false;
 		}
@@ -19816,7 +19826,6 @@ const parseGoTest = (ndjson) => {
 	const failedPackages = new Set(cases.filter((testCase) => testCase.status === "failed").map((testCase) => testCase.suite));
 	return [...cases, ...packageFailures(packages, builds, failedPackages)];
 };
-// node_modules/fast-xml-parser/src/util.js
 const regexName = /* @__PURE__ */ new RegExp("^[:A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$");
 function getAllMatches(string, regex) {
 	const matches = [];
@@ -26512,8 +26521,6 @@ function withDefaults$1(oldEndpoint, newDefaults) {
 	});
 }
 var request = withDefaults$1(endpoint, defaults_default);
-/* v8 ignore next -- @preserve */
-/* v8 ignore else -- @preserve */
 // node_modules/@octokit/graphql/dist-bundle/index.js
 var VERSION$5 = "0.0.0-development";
 function _buildMessageForResponseErrors(data) {
@@ -26603,7 +26610,6 @@ function withCustomRequest(customRequest) {
 		url: "/graphql"
 	});
 }
-/* v8 ignore if -- @preserve */
 // node_modules/@octokit/auth-token/dist-bundle/index.js
 var b64url = "(?:[a-zA-Z0-9_-]+)";
 var sep = "\\.";
@@ -29176,11 +29182,7 @@ var require_assert = /* @__PURE__ */ __commonJSMin(((exports) => {
 		throw new Error(msg !== null && msg !== void 0 ? msg : "Unexpected object: " + value);
 	}
 	exports.assertNever = assertNever;
-	const FLOAT32_MAX = 34028234663852886e22;
-	const FLOAT32_MIN = -34028234663852886e22;
-	const UINT32_MAX = 0xffffffff;
-	const INT32_MAX = 0x7fffffff;
-	const INT32_MIN = -0x80000000;
+	const FLOAT32_MAX = 34028234663852886e22, FLOAT32_MIN = -34028234663852886e22, UINT32_MAX = 0xffffffff, INT32_MAX = 0x7fffffff, INT32_MIN = -0x80000000;
 	function assertInt32(arg) {
 		if (typeof arg !== "number") throw new Error("invalid int 32: " + typeof arg);
 		if (!Number.isInteger(arg) || arg > INT32_MAX || arg < INT32_MIN) throw new Error("invalid int 32: " + arg);
@@ -29435,8 +29437,7 @@ var require_json_format_contract = /* @__PURE__ */ __commonJSMin(((exports) => {
 		enumAsInteger: false,
 		useProtoFieldName: false,
 		prettySpaces: 0
-	};
-	const defaultsRead = { ignoreUnknownFields: false };
+	}, defaultsRead = { ignoreUnknownFields: false };
 	/**
 	* Make options for reading JSON data from partial options.
 	*/
@@ -41729,9 +41730,9 @@ var NativeCRC64 = (() => {
 			if (typeof scriptArgs != "undefined") arguments_ = scriptArgs;
 			else if (typeof arguments != "undefined") arguments_ = arguments;
 			if (typeof print != "undefined") {
-				if (typeof console == "undefined") console = {};
-				console.log = print;
-				console.warn = console.error = typeof printErr != "undefined" ? printErr : print;
+				if (typeof console == "undefined") console = /** @type{!Console} */ ({});
+				console.log = /** @type{!function(this:Console, ...*): undefined} */ (print);
+				console.warn = console.error = /** @type{!function(this:Console, ...*): undefined} */ (typeof printErr != "undefined" ? printErr : print);
 			}
 		} else if (ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER) {
 			if (!(typeof window == "object" || typeof importScripts == "function")) throw new Error("not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)");
@@ -41868,7 +41869,15 @@ var NativeCRC64 = (() => {
 		function UTF8ToString(ptr, maxBytesToRead) {
 			return ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead) : "";
 		}
-		var buffer, HEAPU8, HEAP32, HEAPU32;
+		var 
+		/** @type {!ArrayBuffer} */
+		buffer, 
+		/** @type {!Uint8Array} */
+		HEAPU8, 
+		/** @type {!Int32Array} */
+		HEAP32, 
+		/** @type {!Uint32Array} */
+		HEAPU32;
 		function updateGlobalBufferAndViews(buf) {
 			buffer = buf;
 			Module["HEAP8"] = new Int8Array(buf);
@@ -43453,7 +43462,7 @@ var NativeCRC64 = (() => {
 		VoidPtr.prototype.__class__ = VoidPtr;
 		VoidPtr.__cache__ = {};
 		Module["VoidPtr"] = VoidPtr;
-		VoidPtr.prototype["__destroy__"] = VoidPtr.prototype.__destroy__ = function() {
+		VoidPtr.prototype["__destroy__"] = VoidPtr.prototype.__destroy__ = /** @suppress {undefinedVars, duplicate} @this{Object} */ function() {
 			_emscripten_bind_VoidPtr___destroy___0(this.ptr);
 		};
 		/** @suppress {undefinedVars, duplicate} @this{Object} */ function Crc64Hash() {
@@ -43465,20 +43474,20 @@ var NativeCRC64 = (() => {
 		Crc64Hash.prototype.__class__ = Crc64Hash;
 		Crc64Hash.__cache__ = {};
 		Module["Crc64Hash"] = Crc64Hash;
-		Crc64Hash.prototype["OnAppend"] = Crc64Hash.prototype.OnAppend = function(data, length) {
+		Crc64Hash.prototype["OnAppend"] = Crc64Hash.prototype.OnAppend = /** @suppress {undefinedVars, duplicate} @this{Object} */ function(data, length) {
 			var self = this.ptr;
 			if (data && typeof data === "object") data = data.ptr;
 			if (length && typeof length === "object") length = length.ptr;
 			_emscripten_bind_Crc64Hash_OnAppend_2(self, data, length);
 		};
-		Crc64Hash.prototype["OnFinal"] = Crc64Hash.prototype.OnFinal = function(data, length, result) {
+		Crc64Hash.prototype["OnFinal"] = Crc64Hash.prototype.OnFinal = /** @suppress {undefinedVars, duplicate} @this{Object} */ function(data, length, result) {
 			var self = this.ptr;
 			if (data && typeof data === "object") data = data.ptr;
 			if (length && typeof length === "object") length = length.ptr;
 			if (result && typeof result === "object") result = result.ptr;
 			_emscripten_bind_Crc64Hash_OnFinal_3(self, data, length, result);
 		};
-		Crc64Hash.prototype["__destroy__"] = Crc64Hash.prototype.__destroy__ = function() {
+		Crc64Hash.prototype["__destroy__"] = Crc64Hash.prototype.__destroy__ = /** @suppress {undefinedVars, duplicate} @this{Object} */ function() {
 			_emscripten_bind_Crc64Hash___destroy___0(this.ptr);
 		};
 		return NativeCRC64.ready;
@@ -44014,7 +44023,15 @@ var BaseRequestPolicy = class {
 	/**
 	* The main method to implement that manipulates a request/response.
 	*/
-	constructor(_nextPolicy, _options) {
+	constructor(
+	/**
+	* The next policy in the pipeline. Each policy is responsible for executing the next one if the request is to continue through the pipeline.
+	*/
+	_nextPolicy, 
+	/**
+	* The options that can be passed to a given request policy.
+	*/
+	_options) {
 		this._nextPolicy = _nextPolicy;
 		this._options = _options;
 	}
@@ -64772,6 +64789,7 @@ var require_brace_expansion$1 = /* @__PURE__ */ __commonJSMin(((exports, module)
 						masked = masked.slice(m.end + 1);
 						continue;
 					}
+					/* c8 ignore stop */
 				}
 				var dropsEmpties = dropEmpties && !m.post.length && !pre;
 				for (var d = 0; dropsEmpties && d < acc.length; d++) if (acc[d]) dropsEmpties = false;
@@ -65048,7 +65066,7 @@ var require_minimatch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 			if (fi === fl && pi === pl) return true;
 			else if (fi === fl) return partial;
-			else if (pi === pl) return fi === fl - 1 && file[fi] === "";
+			else /* istanbul ignore else */ if (pi === pl) return fi === fl - 1 && file[fi] === "";
 			/* istanbul ignore next */
 			throw new Error("wtf?");
 		}
@@ -65594,7 +65612,6 @@ var require_async = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 				return fn.call(this, args, callback);
 			};
 		}
-		/* istanbul ignore file */
 		var hasQueueMicrotask = typeof queueMicrotask === "function" && queueMicrotask;
 		var hasSetImmediate = typeof setImmediate === "function" && setImmediate;
 		var hasNextTick = typeof process === "object" && typeof process.nextTick === "function";
@@ -67683,7 +67700,9 @@ var require_async = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 					if (err) {
 						/* istanbul ignore else */
 						if (console.error) console.error(err);
-					} else if (console[name]) resultArgs.forEach((x) => console[name](x));
+					} else if (console[name])
+ /* istanbul ignore else */
+					resultArgs.forEach((x) => console[name](x));
 				}
 			});
 		}
@@ -68779,7 +68798,6 @@ var require_async = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 			memoized.unmemoized = fn;
 			return memoized;
 		}
-		/* istanbul ignore file */
 		/**
 		* Calls `callback` on a later loop around the event loop. In Node.js this just
 		* calls `process.nextTick`.  In the browser it will use `setImmediate` if
@@ -73782,12 +73800,9 @@ var require__objectToString = /* @__PURE__ */ __commonJSMin(((exports, module) =
 }));
 // node_modules/lodash/_baseGetTag.js
 var require__baseGetTag = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Symbol = require__Symbol();
-	var getRawTag = require__getRawTag();
-	var objectToString = require__objectToString();
+	var Symbol = require__Symbol(), getRawTag = require__getRawTag(), objectToString = require__objectToString();
 	/** `Object#toString` result references. */
-	var nullTag = "[object Null]";
-	var undefinedTag = "[object Undefined]";
+	var nullTag = "[object Null]", undefinedTag = "[object Undefined]";
 	/** Built-in value references. */
 	var symToStringTag = Symbol ? Symbol.toStringTag : void 0;
 	/**
@@ -73838,13 +73853,9 @@ var require_isObject$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/isFunction.js
 var require_isFunction = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var isObject = require_isObject$2();
+	var baseGetTag = require__baseGetTag(), isObject = require_isObject$2();
 	/** `Object#toString` result references. */
-	var asyncTag = "[object AsyncFunction]";
-	var funcTag = "[object Function]";
-	var genTag = "[object GeneratorFunction]";
-	var proxyTag = "[object Proxy]";
+	var asyncTag = "[object AsyncFunction]", funcTag = "[object Function]", genTag = "[object GeneratorFunction]", proxyTag = "[object Proxy]";
 	/**
 	* Checks if `value` is classified as a `Function` object.
 	*
@@ -73919,10 +73930,7 @@ var require__toSource = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_baseIsNative.js
 var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isFunction = require_isFunction();
-	var isMasked = require__isMasked();
-	var isObject = require_isObject$2();
-	var toSource = require__toSource();
+	var isFunction = require_isFunction(), isMasked = require__isMasked(), isObject = require_isObject$2(), toSource = require__toSource();
 	/**
 	* Used to match `RegExp`
 	* [syntax characters](http://ecma-international.org/ecma-262/7.0/#sec-patterns).
@@ -73931,8 +73939,7 @@ var require__baseIsNative = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 	/** Used to detect host constructors (Safari). */
 	var reIsHostCtor = /^\[object .+?Constructor\]$/;
 	/** Used for built-in method references. */
-	var funcProto = Function.prototype;
-	var objectProto = Object.prototype;
+	var funcProto = Function.prototype, objectProto = Object.prototype;
 	/** Used to resolve the decompiled source of functions. */
 	var funcToString = funcProto.toString;
 	/** Used to check objects for own properties. */
@@ -73970,8 +73977,7 @@ var require__getValue = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_getNative.js
 var require__getNative = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsNative = require__baseIsNative();
-	var getValue = require__getValue();
+	var baseIsNative = require__baseIsNative(), getValue = require__getValue();
 	/**
 	* Gets the native function at `key` of `object`.
 	*
@@ -73999,9 +74005,7 @@ var require__defineProperty = /* @__PURE__ */ __commonJSMin(((exports, module) =
 }));
 // node_modules/lodash/_baseSetToString.js
 var require__baseSetToString = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var constant = require_constant();
-	var defineProperty = require__defineProperty();
-	var identity = require_identity();
+	var constant = require_constant(), defineProperty = require__defineProperty(), identity = require_identity();
 	module.exports = !defineProperty ? identity : function(func, string) {
 		return defineProperty(func, "toString", {
 			"configurable": true,
@@ -74014,8 +74018,7 @@ var require__baseSetToString = /* @__PURE__ */ __commonJSMin(((exports, module) 
 // node_modules/lodash/_shortOut.js
 var require__shortOut = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/** Used to detect hot functions by number of calls within a span of milliseconds. */
-	var HOT_COUNT = 800;
-	var HOT_SPAN = 16;
+	var HOT_COUNT = 800, HOT_SPAN = 16;
 	var nativeNow = Date.now;
 	/**
 	* Creates a function that'll short out and invoke `identity` instead
@@ -74046,9 +74049,7 @@ var require__setToString = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_baseRest.js
 var require__baseRest = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var identity = require_identity();
-	var overRest = require__overRest();
-	var setToString = require__setToString();
+	var identity = require_identity(), overRest = require__overRest(), setToString = require__setToString();
 	/**
 	* The base implementation of `_.rest` which doesn't validate or coerce arguments.
 	*
@@ -74138,8 +74139,7 @@ var require_isLength = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/isArrayLike.js
 var require_isArrayLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isFunction = require_isFunction();
-	var isLength = require_isLength();
+	var isFunction = require_isFunction(), isLength = require_isLength();
 	/**
 	* Checks if `value` is array-like. A value is considered array-like if it's
 	* not a function and has a `value.length` that's an integer greater than or
@@ -74193,10 +74193,7 @@ var require__isIndex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_isIterateeCall.js
 var require__isIterateeCall = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var eq = require_eq();
-	var isArrayLike = require_isArrayLike();
-	var isIndex = require__isIndex();
-	var isObject = require_isObject$2();
+	var eq = require_eq(), isArrayLike = require_isArrayLike(), isIndex = require__isIndex(), isObject = require_isObject$2();
 	/**
 	* Checks if the given arguments are from an iteratee call.
 	*
@@ -74266,8 +74263,7 @@ var require_isObjectLike = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_baseIsArguments.js
 var require__baseIsArguments = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var isObjectLike = require_isObjectLike();
+	var baseGetTag = require__baseGetTag(), isObjectLike = require_isObjectLike();
 	/** `Object#toString` result references. */
 	var argsTag = "[object Arguments]";
 	/**
@@ -74284,8 +74280,7 @@ var require__baseIsArguments = /* @__PURE__ */ __commonJSMin(((exports, module) 
 }));
 // node_modules/lodash/isArguments.js
 var require_isArguments$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsArguments = require__baseIsArguments();
-	var isObjectLike = require_isObjectLike();
+	var baseIsArguments = require__baseIsArguments(), isObjectLike = require_isObjectLike();
 	/** Used for built-in method references. */
 	var objectProto = Object.prototype;
 	/** Used to check objects for own properties. */
@@ -74324,8 +74319,7 @@ var require_stubFalse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/isBuffer.js
 var require_isBuffer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var root = require__root();
-	var stubFalse = require_stubFalse();
+	var root = require__root(), stubFalse = require_stubFalse();
 	/** Detect free variable `exports`. */
 	var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
 	/** Detect free variable `module`. */
@@ -74336,34 +74330,10 @@ var require_isBuffer = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_baseIsTypedArray.js
 var require__baseIsTypedArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var isLength = require_isLength();
-	var isObjectLike = require_isObjectLike();
+	var baseGetTag = require__baseGetTag(), isLength = require_isLength(), isObjectLike = require_isObjectLike();
 	/** `Object#toString` result references. */
-	var argsTag = "[object Arguments]";
-	var arrayTag = "[object Array]";
-	var boolTag = "[object Boolean]";
-	var dateTag = "[object Date]";
-	var errorTag = "[object Error]";
-	var funcTag = "[object Function]";
-	var mapTag = "[object Map]";
-	var numberTag = "[object Number]";
-	var objectTag = "[object Object]";
-	var regexpTag = "[object RegExp]";
-	var setTag = "[object Set]";
-	var stringTag = "[object String]";
-	var weakMapTag = "[object WeakMap]";
-	var arrayBufferTag = "[object ArrayBuffer]";
-	var dataViewTag = "[object DataView]";
-	var float32Tag = "[object Float32Array]";
-	var float64Tag = "[object Float64Array]";
-	var int8Tag = "[object Int8Array]";
-	var int16Tag = "[object Int16Array]";
-	var int32Tag = "[object Int32Array]";
-	var uint8Tag = "[object Uint8Array]";
-	var uint8ClampedTag = "[object Uint8ClampedArray]";
-	var uint16Tag = "[object Uint16Array]";
-	var uint32Tag = "[object Uint32Array]";
+	var argsTag = "[object Arguments]", arrayTag = "[object Array]", boolTag = "[object Boolean]", dateTag = "[object Date]", errorTag = "[object Error]", funcTag = "[object Function]", mapTag = "[object Map]", numberTag = "[object Number]", objectTag = "[object Object]", regexpTag = "[object RegExp]", setTag = "[object Set]", stringTag = "[object String]", weakMapTag = "[object WeakMap]";
+	var arrayBufferTag = "[object ArrayBuffer]", dataViewTag = "[object DataView]", float32Tag = "[object Float32Array]", float64Tag = "[object Float64Array]", int8Tag = "[object Int8Array]", int16Tag = "[object Int16Array]", int32Tag = "[object Int32Array]", uint8Tag = "[object Uint8Array]", uint8ClampedTag = "[object Uint8ClampedArray]", uint16Tag = "[object Uint16Array]", uint32Tag = "[object Uint32Array]";
 	/** Used to identify `toStringTag` values of typed arrays. */
 	var typedArrayTags = {};
 	typedArrayTags[float32Tag] = typedArrayTags[float64Tag] = typedArrayTags[int8Tag] = typedArrayTags[int16Tag] = typedArrayTags[int32Tag] = typedArrayTags[uint8Tag] = typedArrayTags[uint8ClampedTag] = typedArrayTags[uint16Tag] = typedArrayTags[uint32Tag] = true;
@@ -74415,20 +74385,13 @@ var require__nodeUtil = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/isTypedArray.js
 var require_isTypedArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseIsTypedArray = require__baseIsTypedArray();
-	var baseUnary = require__baseUnary();
-	var nodeUtil = require__nodeUtil();
+	var baseIsTypedArray = require__baseIsTypedArray(), baseUnary = require__baseUnary(), nodeUtil = require__nodeUtil();
 	var nodeIsTypedArray = nodeUtil && nodeUtil.isTypedArray;
 	module.exports = nodeIsTypedArray ? baseUnary(nodeIsTypedArray) : baseIsTypedArray;
 }));
 // node_modules/lodash/_arrayLikeKeys.js
 var require__arrayLikeKeys = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseTimes = require__baseTimes();
-	var isArguments = require_isArguments$1();
-	var isArray = require_isArray();
-	var isBuffer = require_isBuffer();
-	var isIndex = require__isIndex();
-	var isTypedArray = require_isTypedArray();
+	var baseTimes = require__baseTimes(), isArguments = require_isArguments$1(), isArray = require_isArray(), isBuffer = require_isBuffer(), isIndex = require__isIndex(), isTypedArray = require_isTypedArray();
 	/** Used to check objects for own properties. */
 	var hasOwnProperty = Object.prototype.hasOwnProperty;
 	/**
@@ -74483,9 +74446,7 @@ var require__nativeKeysIn = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 }));
 // node_modules/lodash/_baseKeysIn.js
 var require__baseKeysIn = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isObject = require_isObject$2();
-	var isPrototype = require__isPrototype();
-	var nativeKeysIn = require__nativeKeysIn();
+	var isObject = require_isObject$2(), isPrototype = require__isPrototype(), nativeKeysIn = require__nativeKeysIn();
 	/** Used to check objects for own properties. */
 	var hasOwnProperty = Object.prototype.hasOwnProperty;
 	/**
@@ -74505,9 +74466,7 @@ var require__baseKeysIn = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/keysIn.js
 var require_keysIn = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var arrayLikeKeys = require__arrayLikeKeys();
-	var baseKeysIn = require__baseKeysIn();
-	var isArrayLike = require_isArrayLike();
+	var arrayLikeKeys = require__arrayLikeKeys(), baseKeysIn = require__baseKeysIn(), isArrayLike = require_isArrayLike();
 	/**
 	* Creates an array of the own and inherited enumerable property names of `object`.
 	*
@@ -74538,10 +74497,7 @@ var require_keysIn = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/defaults.js
 var require_defaults = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseRest = require__baseRest();
-	var eq = require_eq();
-	var isIterateeCall = require__isIterateeCall();
-	var keysIn = require_keysIn();
+	var baseRest = require__baseRest(), eq = require_eq(), isIterateeCall = require__isIterateeCall(), keysIn = require_keysIn();
 	/** Used for built-in method references. */
 	var objectProto = Object.prototype;
 	/** Used to check objects for own properties. */
@@ -80051,9 +80007,7 @@ var require__arrayPush = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_isFlattenable.js
 var require__isFlattenable = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Symbol = require__Symbol();
-	var isArguments = require_isArguments$1();
-	var isArray = require_isArray();
+	var Symbol = require__Symbol(), isArguments = require_isArguments$1(), isArray = require_isArray();
 	/** Built-in value references. */
 	var spreadableSymbol = Symbol ? Symbol.isConcatSpreadable : void 0;
 	/**
@@ -80070,8 +80024,7 @@ var require__isFlattenable = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 }));
 // node_modules/lodash/_baseFlatten.js
 var require__baseFlatten = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var arrayPush = require__arrayPush();
-	var isFlattenable = require__isFlattenable();
+	var arrayPush = require__arrayPush(), isFlattenable = require__isFlattenable();
 	/**
 	* The base implementation of `_.flatten` with support for restricting flattening.
 	*
@@ -80230,11 +80183,7 @@ var require__hashSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_Hash.js
 var require__Hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var hashClear = require__hashClear();
-	var hashDelete = require__hashDelete();
-	var hashGet = require__hashGet();
-	var hashHas = require__hashHas();
-	var hashSet = require__hashSet();
+	var hashClear = require__hashClear(), hashDelete = require__hashDelete(), hashGet = require__hashGet(), hashHas = require__hashHas(), hashSet = require__hashSet();
 	/**
 	* Creates a hash object.
 	*
@@ -80374,11 +80323,7 @@ var require__listCacheSet = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 }));
 // node_modules/lodash/_ListCache.js
 var require__ListCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var listCacheClear = require__listCacheClear();
-	var listCacheDelete = require__listCacheDelete();
-	var listCacheGet = require__listCacheGet();
-	var listCacheHas = require__listCacheHas();
-	var listCacheSet = require__listCacheSet();
+	var listCacheClear = require__listCacheClear(), listCacheDelete = require__listCacheDelete(), listCacheGet = require__listCacheGet(), listCacheHas = require__listCacheHas(), listCacheSet = require__listCacheSet();
 	/**
 	* Creates an list cache object.
 	*
@@ -80407,9 +80352,7 @@ var require__Map = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_mapCacheClear.js
 var require__mapCacheClear = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Hash = require__Hash();
-	var ListCache = require__ListCache();
-	var Map = require__Map();
+	var Hash = require__Hash(), ListCache = require__ListCache(), Map = require__Map();
 	/**
 	* Removes all key-value entries from the map.
 	*
@@ -80535,11 +80478,7 @@ var require__mapCacheSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_MapCache.js
 var require__MapCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var mapCacheClear = require__mapCacheClear();
-	var mapCacheDelete = require__mapCacheDelete();
-	var mapCacheGet = require__mapCacheGet();
-	var mapCacheHas = require__mapCacheHas();
-	var mapCacheSet = require__mapCacheSet();
+	var mapCacheClear = require__mapCacheClear(), mapCacheDelete = require__mapCacheDelete(), mapCacheGet = require__mapCacheGet(), mapCacheHas = require__mapCacheHas(), mapCacheSet = require__mapCacheSet();
 	/**
 	* Creates a map cache object to store key-value pairs.
 	*
@@ -80600,9 +80539,7 @@ var require__setCacheHas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_SetCache.js
 var require__SetCache = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var MapCache = require__MapCache();
-	var setCacheAdd = require__setCacheAdd();
-	var setCacheHas = require__setCacheHas();
+	var MapCache = require__MapCache(), setCacheAdd = require__setCacheAdd(), setCacheHas = require__setCacheHas();
 	/**
 	*
 	* Creates an array cache object to store unique values.
@@ -80675,9 +80612,7 @@ var require__strictIndexOf = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 }));
 // node_modules/lodash/_baseIndexOf.js
 var require__baseIndexOf = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseFindIndex = require__baseFindIndex();
-	var baseIsNaN = require__baseIsNaN();
-	var strictIndexOf = require__strictIndexOf();
+	var baseFindIndex = require__baseFindIndex(), baseIsNaN = require__baseIsNaN(), strictIndexOf = require__strictIndexOf();
 	/**
 	* The base implementation of `_.indexOf` without `fromIndex` bounds checks.
 	*
@@ -80762,12 +80697,7 @@ var require__cacheHas = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_baseDifference.js
 var require__baseDifference = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var SetCache = require__SetCache();
-	var arrayIncludes = require__arrayIncludes();
-	var arrayIncludesWith = require__arrayIncludesWith();
-	var arrayMap = require__arrayMap();
-	var baseUnary = require__baseUnary();
-	var cacheHas = require__cacheHas();
+	var SetCache = require__SetCache(), arrayIncludes = require__arrayIncludes(), arrayIncludesWith = require__arrayIncludesWith(), arrayMap = require__arrayMap(), baseUnary = require__baseUnary(), cacheHas = require__cacheHas();
 	/** Used as the size to enable large array optimizations. */
 	var LARGE_ARRAY_SIZE = 200;
 	/**
@@ -80808,8 +80738,7 @@ var require__baseDifference = /* @__PURE__ */ __commonJSMin(((exports, module) =
 }));
 // node_modules/lodash/isArrayLikeObject.js
 var require_isArrayLikeObject = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var isArrayLike = require_isArrayLike();
-	var isObjectLike = require_isObjectLike();
+	var isArrayLike = require_isArrayLike(), isObjectLike = require_isObjectLike();
 	/**
 	* This method is like `_.isArrayLike` except that it also checks if `value`
 	* is an object.
@@ -80842,10 +80771,7 @@ var require_isArrayLikeObject = /* @__PURE__ */ __commonJSMin(((exports, module)
 }));
 // node_modules/lodash/difference.js
 var require_difference = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseDifference = require__baseDifference();
-	var baseFlatten = require__baseFlatten();
-	var baseRest = require__baseRest();
-	var isArrayLikeObject = require_isArrayLikeObject();
+	var baseDifference = require__baseDifference(), baseFlatten = require__baseFlatten(), baseRest = require__baseRest(), isArrayLikeObject = require_isArrayLikeObject();
 	module.exports = baseRest(function(array, values) {
 		return isArrayLikeObject(array) ? baseDifference(array, baseFlatten(values, 1, isArrayLikeObject, true)) : [];
 	});
@@ -80891,21 +80817,14 @@ var require__setToArray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/_createSet.js
 var require__createSet = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var Set = require__Set();
-	var noop = require_noop();
-	var setToArray = require__setToArray();
+	var Set = require__Set(), noop = require_noop(), setToArray = require__setToArray();
 	module.exports = !(Set && 1 / setToArray(new Set([, -0]))[1] == 1 / 0) ? noop : function(values) {
 		return new Set(values);
 	};
 }));
 // node_modules/lodash/_baseUniq.js
 var require__baseUniq = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var SetCache = require__SetCache();
-	var arrayIncludes = require__arrayIncludes();
-	var arrayIncludesWith = require__arrayIncludesWith();
-	var cacheHas = require__cacheHas();
-	var createSet = require__createSet();
-	var setToArray = require__setToArray();
+	var SetCache = require__SetCache(), arrayIncludes = require__arrayIncludes(), arrayIncludesWith = require__arrayIncludesWith(), cacheHas = require__cacheHas(), createSet = require__createSet(), setToArray = require__setToArray();
 	/** Used as the size to enable large array optimizations. */
 	var LARGE_ARRAY_SIZE = 200;
 	/**
@@ -80948,10 +80867,7 @@ var require__baseUniq = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/lodash/union.js
 var require_union = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseFlatten = require__baseFlatten();
-	var baseRest = require__baseRest();
-	var baseUniq = require__baseUniq();
-	var isArrayLikeObject = require_isArrayLikeObject();
+	var baseFlatten = require__baseFlatten(), baseRest = require__baseRest(), baseUniq = require__baseUniq(), isArrayLikeObject = require_isArrayLikeObject();
 	module.exports = baseRest(function(arrays) {
 		return baseUniq(baseFlatten(arrays, 1, isArrayLikeObject, true));
 	});
@@ -80979,14 +80895,11 @@ var require__getPrototype = /* @__PURE__ */ __commonJSMin(((exports, module) => 
 }));
 // node_modules/lodash/isPlainObject.js
 var require_isPlainObject = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var baseGetTag = require__baseGetTag();
-	var getPrototype = require__getPrototype();
-	var isObjectLike = require_isObjectLike();
+	var baseGetTag = require__baseGetTag(), getPrototype = require__getPrototype(), isObjectLike = require_isObjectLike();
 	/** `Object#toString` result references. */
 	var objectTag = "[object Object]";
 	/** Used for built-in method references. */
-	var funcProto = Function.prototype;
-	var objectProto = Object.prototype;
+	var funcProto = Function.prototype, objectProto = Object.prototype;
 	/** Used to resolve the decompiled source of functions. */
 	var funcToString = funcProto.toString;
 	/** Used to check objects for own properties. */
@@ -81327,6 +81240,7 @@ var require_brace_expansion = /* @__PURE__ */ __commonJSMin(((exports, module) =
 						masked = masked.slice(m.end + 1);
 						continue;
 					}
+					/* c8 ignore stop */
 				}
 				var dropsEmpties = dropEmpties && !m.post.length && !pre;
 				for (var d = 0; dropsEmpties && d < acc.length; d++) if (acc[d]) dropsEmpties = false;
@@ -81762,7 +81676,9 @@ var require_ast = /* @__PURE__ */ __commonJSMin(((exports) => {
 					continue;
 				}
 				/* c8 ignore stop */
-				if (isExtglobType(c) && str.charAt(i) === "(" && (extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
+				if (isExtglobType(c) && str.charAt(i) === "(" && 
+				/* c8 ignore start - the maxDepth is sufficient here */
+				(extDepth <= maxDepth || ast && ast.#canAdoptType(c))) {
 					const depthAdd = ast && ast.#canAdoptType(c) ? 0 : 1;
 					part.push(acc);
 					acc = "";
@@ -82564,6 +82480,7 @@ var require_commonjs$4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4
 			if (fi === fl && pi === pl) return true;
 			else if (fi === fl) return partial;
 			else if (pi === pl) return fi === fl - 1 && file[fi] === "";
+			/* c8 ignore start */
 			else throw new Error("wtf?");
 			/* c8 ignore stop */
 		}
@@ -82621,6 +82538,7 @@ var require_commonjs$4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4
 			if (this.negate) re = "^(?!" + re + ").+$";
 			try {
 				this.regexp = new RegExp(re, [...flags].join(""));
+				/* c8 ignore start */
 			} catch (ex) {
 				this.regexp = false;
 			}
@@ -83031,6 +82949,7 @@ var require_commonjs$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 					}, ttl + 1);
 					/* c8 ignore start */
 					if (t.unref) t.unref();
+					/* c8 ignore stop */
 				}
 			};
 			this.#updateItemAge = (index) => {
@@ -83056,6 +82975,7 @@ var require_commonjs$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 					const t = setTimeout(() => cachedNow = 0, this.ttlResolution);
 					/* c8 ignore start */
 					if (t.unref) t.unref();
+					/* c8 ignore stop */
 				}
 				return n;
 			};
@@ -83856,12 +83776,16 @@ var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$3
 	* Return true if the argument is a Minipass stream, Node stream, or something
 	* else that Minipass can interact with.
 	*/
-	const isStream = (s) => !!s && typeof s === "object" && (s instanceof Minipass || s instanceof node_stream_1.default || (0, exports.isReadable)(s) || (0, exports.isWritable)(s));
+	const isStream = (s) => !!s && typeof s === "object" && (s instanceof Minipass || s instanceof node_stream_1.default || (0, exports.isReadable)(s) || (0, exports.isWritable)(s)) /**
+	* Return true if the argument is a valid {@link Minipass.Readable}
+	*/;
 	exports.isStream = isStream;
 	/**
 	* Return true if the argument is a valid {@link Minipass.Readable}
 	*/
-	const isReadable = (s) => !!s && typeof s === "object" && s instanceof node_events_1.EventEmitter && typeof s.pipe === "function" && s.pipe !== node_stream_1.default.Writable.prototype.pipe;
+	const isReadable = (s) => !!s && typeof s === "object" && s instanceof node_events_1.EventEmitter && typeof s.pipe === "function" && s.pipe !== node_stream_1.default.Writable.prototype.pipe /**
+	* Return true if the argument is a valid {@link Minipass.Writable}
+	*/;
 	exports.isReadable = isReadable;
 	/**
 	* Return true if the argument is a valid {@link Minipass.Writable}
@@ -86805,6 +86729,7 @@ var require_walker = /* @__PURE__ */ __commonJSMin(((exports) => {
 				const target = await s.realpath();
 				/* c8 ignore start */
 				if (target && (target.isUnknown() || this.opts.stat)) await target.lstat();
+				/* c8 ignore stop */
 			}
 			return this.matchCheckTest(s, ifDir);
 		}
@@ -88300,58 +88225,58 @@ var require_core = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return this;
 	};
 	module.exports = Archiver;
+	/**
+	* @typedef {Object} CoreOptions
+	* @global
+	* @property {Number} [statConcurrency=4] Sets the number of workers used to
+	* process the internal fs stat queue.
+	*/
+	/**
+	* @typedef {Object} TransformOptions
+	* @property {Boolean} [allowHalfOpen=true] If set to false, then the stream
+	* will automatically end the readable side when the writable side ends and vice
+	* versa.
+	* @property {Boolean} [readableObjectMode=false] Sets objectMode for readable
+	* side of the stream. Has no effect if objectMode is true.
+	* @property {Boolean} [writableObjectMode=false] Sets objectMode for writable
+	* side of the stream. Has no effect if objectMode is true.
+	* @property {Boolean} [decodeStrings=true] Whether or not to decode strings
+	* into Buffers before passing them to _write(). `Writable`
+	* @property {String} [encoding=NULL] If specified, then buffers will be decoded
+	* to strings using the specified encoding. `Readable`
+	* @property {Number} [highWaterMark=16kb] The maximum number of bytes to store
+	* in the internal buffer before ceasing to read from the underlying resource.
+	* `Readable` `Writable`
+	* @property {Boolean} [objectMode=false] Whether this stream should behave as a
+	* stream of objects. Meaning that stream.read(n) returns a single value instead
+	* of a Buffer of size n. `Readable` `Writable`
+	*/
+	/**
+	* @typedef {Object} EntryData
+	* @property {String} name Sets the entry name including internal path.
+	* @property {(String|Date)} [date=NOW()] Sets the entry date.
+	* @property {Number} [mode=D:0755/F:0644] Sets the entry permissions.
+	* @property {String} [prefix] Sets a path prefix for the entry name. Useful
+	* when working with methods like `directory` or `glob`.
+	* @property {fs.Stats} [stats] Sets the fs stat data for this entry allowing
+	* for reduction of fs stat calls when stat data is already known.
+	*/
+	/**
+	* @typedef {Object} ErrorData
+	* @property {String} message The message of the error.
+	* @property {String} code The error code assigned to this error.
+	* @property {String} data Additional data provided for reporting or debugging (where available).
+	*/
+	/**
+	* @typedef {Object} ProgressData
+	* @property {Object} entries
+	* @property {Number} entries.total Number of entries that have been appended.
+	* @property {Number} entries.processed Number of entries that have been processed.
+	* @property {Object} fs
+	* @property {Number} fs.totalBytes Number of bytes that have been appended. Calculated asynchronously and might not be accurate: it growth while entries are added. (based on fs.Stats)
+	* @property {Number} fs.processedBytes Number of bytes that have been processed. (based on fs.Stats)
+	*/
 }));
-/**
-* @typedef {Object} CoreOptions
-* @global
-* @property {Number} [statConcurrency=4] Sets the number of workers used to
-* process the internal fs stat queue.
-*/
-/**
-* @typedef {Object} TransformOptions
-* @property {Boolean} [allowHalfOpen=true] If set to false, then the stream
-* will automatically end the readable side when the writable side ends and vice
-* versa.
-* @property {Boolean} [readableObjectMode=false] Sets objectMode for readable
-* side of the stream. Has no effect if objectMode is true.
-* @property {Boolean} [writableObjectMode=false] Sets objectMode for writable
-* side of the stream. Has no effect if objectMode is true.
-* @property {Boolean} [decodeStrings=true] Whether or not to decode strings
-* into Buffers before passing them to _write(). `Writable`
-* @property {String} [encoding=NULL] If specified, then buffers will be decoded
-* to strings using the specified encoding. `Readable`
-* @property {Number} [highWaterMark=16kb] The maximum number of bytes to store
-* in the internal buffer before ceasing to read from the underlying resource.
-* `Readable` `Writable`
-* @property {Boolean} [objectMode=false] Whether this stream should behave as a
-* stream of objects. Meaning that stream.read(n) returns a single value instead
-* of a Buffer of size n. `Readable` `Writable`
-*/
-/**
-* @typedef {Object} EntryData
-* @property {String} name Sets the entry name including internal path.
-* @property {(String|Date)} [date=NOW()] Sets the entry date.
-* @property {Number} [mode=D:0755/F:0644] Sets the entry permissions.
-* @property {String} [prefix] Sets a path prefix for the entry name. Useful
-* when working with methods like `directory` or `glob`.
-* @property {fs.Stats} [stats] Sets the fs stat data for this entry allowing
-* for reduction of fs stat calls when stat data is already known.
-*/
-/**
-* @typedef {Object} ErrorData
-* @property {String} message The message of the error.
-* @property {String} code The error code assigned to this error.
-* @property {String} data Additional data provided for reporting or debugging (where available).
-*/
-/**
-* @typedef {Object} ProgressData
-* @property {Object} entries
-* @property {Number} entries.total Number of entries that have been appended.
-* @property {Number} entries.processed Number of entries that have been processed.
-* @property {Object} fs
-* @property {Number} fs.totalBytes Number of bytes that have been appended. Calculated asynchronously and might not be accurate: it growth while entries are added. (based on fs.Stats)
-* @property {Number} fs.processedBytes Number of bytes that have been processed. (based on fs.Stats)
-*/
 // node_modules/compress-commons/lib/archivers/archive-entry.js
 var require_archive_entry = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
@@ -88393,7 +88318,7 @@ var require_util$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return val.year - 1980 << 25 | val.month + 1 << 21 | val.date << 16 | val.hours << 11 | val.minutes << 5 | val.seconds / 2;
 	};
 	util.dosToDate = function(dos) {
-		return new Date((dos >> 25 & 127) + 1980, (dos >> 21 & 15) - 1, dos >> 16 & 31, dos >> 11 & 31, dos >> 5 & 63, (dos & 31) << 1);
+		return /* @__PURE__ */ new Date((dos >> 25 & 127) + 1980, (dos >> 21 & 15) - 1, dos >> 16 & 31, dos >> 11 & 31, dos >> 5 & 63, (dos & 31) << 1);
 	};
 	util.fromDosTime = function(buf) {
 		return util.dosToDate(buf.readUInt32LE(0));
@@ -89627,17 +89552,17 @@ var require_zip_stream = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	ZipStream.prototype.finalize = function() {
 		this.finish();
 	};
+	/**
+	* Returns the current number of bytes written to this stream.
+	* @function ZipStream#getBytesWritten
+	* @returns {Number}
+	*/
+	/**
+	* Compress Commons ZipArchiveOutputStream
+	* @external ZipArchiveOutputStream
+	* @see {@link https://github.com/archiverjs/node-compress-commons}
+	*/
 }));
-/**
-* Returns the current number of bytes written to this stream.
-* @function ZipStream#getBytesWritten
-* @returns {Number}
-*/
-/**
-* Compress Commons ZipArchiveOutputStream
-* @external ZipArchiveOutputStream
-* @see {@link https://github.com/archiverjs/node-compress-commons}
-*/
 // node_modules/archiver/lib/plugins/zip.js
 var require_zip = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
@@ -89715,37 +89640,37 @@ var require_zip = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return this.engine.unpipe.apply(this.engine, arguments);
 	};
 	module.exports = Zip;
+	/**
+	* @typedef {Object} ZipOptions
+	* @global
+	* @property {String} [comment] Sets the zip archive comment.
+	* @property {Boolean} [forceLocalTime=false] Forces the archive to contain local file times instead of UTC.
+	* @property {Boolean} [forceZip64=false] Forces the archive to contain ZIP64 headers.
+	* @prpperty {Boolean} [namePrependSlash=false] Prepends a forward slash to archive file paths.
+	* @property {Boolean} [store=false] Sets the compression method to STORE.
+	* @property {Object} [zlib] Passed to [zlib]{@link https://nodejs.org/api/zlib.html#zlib_class_options}
+	* to control compression.
+	* @property {*} [*] See [zip-stream]{@link https://archiverjs.com/zip-stream/ZipStream.html} documentation for current list of properties.
+	*/
+	/**
+	* @typedef {Object} ZipEntryData
+	* @global
+	* @property {String} name Sets the entry name including internal path.
+	* @property {(String|Date)} [date=NOW()] Sets the entry date.
+	* @property {Number} [mode=D:0755/F:0644] Sets the entry permissions.
+	* @property {Boolean} [namePrependSlash=ZipOptions.namePrependSlash] Prepends a forward slash to archive file paths.
+	* @property {String} [prefix] Sets a path prefix for the entry name. Useful
+	* when working with methods like `directory` or `glob`.
+	* @property {fs.Stats} [stats] Sets the fs stat data for this entry allowing
+	* for reduction of fs stat calls when stat data is already known.
+	* @property {Boolean} [store=ZipOptions.store] Sets the compression method to STORE.
+	*/
+	/**
+	* ZipStream Module
+	* @external ZipStream
+	* @see {@link https://www.archiverjs.com/zip-stream/ZipStream.html}
+	*/
 }));
-/**
-* @typedef {Object} ZipOptions
-* @global
-* @property {String} [comment] Sets the zip archive comment.
-* @property {Boolean} [forceLocalTime=false] Forces the archive to contain local file times instead of UTC.
-* @property {Boolean} [forceZip64=false] Forces the archive to contain ZIP64 headers.
-* @prpperty {Boolean} [namePrependSlash=false] Prepends a forward slash to archive file paths.
-* @property {Boolean} [store=false] Sets the compression method to STORE.
-* @property {Object} [zlib] Passed to [zlib]{@link https://nodejs.org/api/zlib.html#zlib_class_options}
-* to control compression.
-* @property {*} [*] See [zip-stream]{@link https://archiverjs.com/zip-stream/ZipStream.html} documentation for current list of properties.
-*/
-/**
-* @typedef {Object} ZipEntryData
-* @global
-* @property {String} name Sets the entry name including internal path.
-* @property {(String|Date)} [date=NOW()] Sets the entry date.
-* @property {Number} [mode=D:0755/F:0644] Sets the entry permissions.
-* @property {Boolean} [namePrependSlash=ZipOptions.namePrependSlash] Prepends a forward slash to archive file paths.
-* @property {String} [prefix] Sets a path prefix for the entry name. Useful
-* when working with methods like `directory` or `glob`.
-* @property {fs.Stats} [stats] Sets the fs stat data for this entry allowing
-* for reduction of fs stat calls when stat data is already known.
-* @property {Boolean} [store=ZipOptions.store] Sets the compression method to STORE.
-*/
-/**
-* ZipStream Module
-* @external ZipStream
-* @see {@link https://www.archiverjs.com/zip-stream/ZipStream.html}
-*/
 // node_modules/events-universal/default.js
 var require_default = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = __require("events");
@@ -92140,31 +92065,31 @@ var require_tar = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		else return this.engine.unpipe.apply(this.engine, arguments);
 	};
 	module.exports = Tar;
+	/**
+	* @typedef {Object} TarOptions
+	* @global
+	* @property {Boolean} [gzip=false] Compress the tar archive using gzip.
+	* @property {Object} [gzipOptions] Passed to [zlib]{@link https://nodejs.org/api/zlib.html#zlib_class_options}
+	* to control compression.
+	* @property {*} [*] See [tar-stream]{@link https://github.com/mafintosh/tar-stream} documentation for additional properties.
+	*/
+	/**
+	* @typedef {Object} TarEntryData
+	* @global
+	* @property {String} name Sets the entry name including internal path.
+	* @property {(String|Date)} [date=NOW()] Sets the entry date.
+	* @property {Number} [mode=D:0755/F:0644] Sets the entry permissions.
+	* @property {String} [prefix] Sets a path prefix for the entry name. Useful
+	* when working with methods like `directory` or `glob`.
+	* @property {fs.Stats} [stats] Sets the fs stat data for this entry allowing
+	* for reduction of fs stat calls when stat data is already known.
+	*/
+	/**
+	* TarStream Module
+	* @external TarStream
+	* @see {@link https://github.com/mafintosh/tar-stream}
+	*/
 }));
-/**
-* @typedef {Object} TarOptions
-* @global
-* @property {Boolean} [gzip=false] Compress the tar archive using gzip.
-* @property {Object} [gzipOptions] Passed to [zlib]{@link https://nodejs.org/api/zlib.html#zlib_class_options}
-* to control compression.
-* @property {*} [*] See [tar-stream]{@link https://github.com/mafintosh/tar-stream} documentation for additional properties.
-*/
-/**
-* @typedef {Object} TarEntryData
-* @global
-* @property {String} name Sets the entry name including internal path.
-* @property {(String|Date)} [date=NOW()] Sets the entry date.
-* @property {Number} [mode=D:0755/F:0644] Sets the entry permissions.
-* @property {String} [prefix] Sets a path prefix for the entry name. Useful
-* when working with methods like `directory` or `glob`.
-* @property {fs.Stats} [stats] Sets the fs stat data for this entry allowing
-* for reduction of fs stat calls when stat data is already known.
-*/
-/**
-* TarStream Module
-* @external TarStream
-* @see {@link https://github.com/mafintosh/tar-stream}
-*/
 // node_modules/buffer-crc32/dist/index.cjs
 var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function getDefaultExportFromCjs(x) {
@@ -92455,7 +92380,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	crc32.unsigned = function() {
 		return _crc32.apply(null, arguments) >>> 0;
 	};
-	module.exports = /* @__PURE__ */ getDefaultExportFromCjs(crc32);
+	module.exports = /*@__PURE__*/ getDefaultExportFromCjs(crc32);
 }));
 // node_modules/archiver/lib/plugins/json.js
 var require_json = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -92541,16 +92466,20 @@ var require_json = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		this.end();
 	};
 	module.exports = Json;
+	/**
+	* @typedef {Object} JsonOptions
+	* @global
+	*/
 }));
-/**
-* Archiver Vending
-*
-* @ignore
-* @license [MIT]{@link https://github.com/archiverjs/node-archiver/blob/master/LICENSE}
-* @copyright (c) 2012-2014 Chris Talkington, contributors.
-*/
 // node_modules/@actions/artifact/lib/internal/upload/stream.js
 var import_archiver = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
+	/**
+	* Archiver Vending
+	*
+	* @ignore
+	* @license [MIT]{@link https://github.com/archiverjs/node-archiver/blob/master/LICENSE}
+	* @copyright (c) 2012-2014 Chris Talkington, contributors.
+	*/
 	var Archiver = require_core();
 	var formats = {};
 	/**
@@ -93016,7 +92945,7 @@ var require_available_typed_arrays = /* @__PURE__ */ __commonJSMin(((exports, mo
 	var g = typeof globalThis === "undefined" ? global : globalThis;
 	/** @type {import('.')} */
 	module.exports = function availableTypedArrays() {
-		var out = [];
+		var /** @type {ReturnType<typeof availableTypedArrays>} */ out = [];
 		for (var i = 0; i < possibleNames.length; i++) if (typeof g[possibleNames[i]] === "function") out[out.length] = possibleNames[i];
 		return out;
 	};
@@ -93156,7 +93085,7 @@ var require_shams$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (syms.length !== 1 || syms[0] !== sym) return false;
 		if (!Object.prototype.propertyIsEnumerable.call(obj, sym)) return false;
 		if (typeof Object.getOwnPropertyDescriptor === "function") {
-			var descriptor = Object.getOwnPropertyDescriptor(obj, sym);
+			var descriptor = /** @type {PropertyDescriptor} */ (Object.getOwnPropertyDescriptor(obj, sym));
 			if (descriptor.value !== symVal || descriptor.enumerable !== true) return false;
 		}
 		return true;
@@ -93282,15 +93211,18 @@ var require_get = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var gOPD = require_gopd();
 	var hasProtoAccessor;
 	try {
-		hasProtoAccessor = [].__proto__ === Array.prototype;
+		hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */ [].__proto__ === Array.prototype;
 	} catch (e) {
 		if (!e || typeof e !== "object" || !("code" in e) || e.code !== "ERR_PROTO_ACCESS") throw e;
 	}
-	var desc = !!hasProtoAccessor && gOPD && gOPD(Object.prototype, "__proto__");
+	var desc = !!hasProtoAccessor && gOPD && gOPD(
+		Object.prototype /** @type {keyof typeof Object.prototype} */,
+		"__proto__"
+	);
 	var $Object = Object;
 	var $getPrototypeOf = $Object.getPrototypeOf;
 	/** @type {import('./get')} */
-	module.exports = desc && typeof desc.get === "function" ? callBind([desc.get]) : typeof $getPrototypeOf === "function" ? function getDunder(value) {
+	module.exports = desc && typeof desc.get === "function" ? callBind([desc.get]) : typeof $getPrototypeOf === "function" ? /** @type {import('./get')} */ function getDunder(value) {
 		return $getPrototypeOf(value == null ? value : $Object(value));
 	} : false;
 }));
@@ -93707,8 +93639,20 @@ var require_set_function_length = /* @__PURE__ */ __commonJSMin(((exports, modul
 			if (desc && !desc.writable) functionLengthIsWritable = false;
 		}
 		if (functionLengthIsConfigurable || functionLengthIsWritable || !loose) {
-			if (hasDescriptors) define(fn, "length", length, true, true);
-			else define(fn, "length", length);
+			if (hasDescriptors) define(
+				fn,
+				"length",
+				length,
+				true,
+				true
+				/** @type {Parameters<define>[0]} */
+			);
+			else define(
+				fn,
+				"length",
+				length
+				/** @type {Parameters<define>[0]} */
+			);
 		}
 		return fn;
 	};
@@ -93745,8 +93689,11 @@ var require_call_bound = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
 	/** @type {import('.')} */
 	module.exports = function callBoundIntrinsic(name, allowMissing) {
-		var intrinsic = GetIntrinsic(name, !!allowMissing);
-		if (typeof intrinsic === "function" && $indexOf(name, ".prototype.") > -1) return callBindBasic([intrinsic]);
+		var intrinsic = /** @type {(this: unknown, ...args: unknown[]) => unknown} */ (GetIntrinsic(name, !!allowMissing));
+		if (typeof intrinsic === "function" && $indexOf(name, ".prototype.") > -1) return callBindBasic(
+			[intrinsic]
+			/** @type {const} */
+		);
 		return intrinsic;
 	};
 }));
@@ -93788,7 +93735,7 @@ var require_which_typed_array = /* @__PURE__ */ __commonJSMin(((exports, module)
 			if (!descriptor && proto) descriptor = gOPD(getProto(proto), Symbol.toStringTag);
 			if (descriptor && descriptor.get) {
 				var bound = callBind(descriptor.get);
-				cache["$" + typedArray] = bound;
+				cache /** @type {`$${TypedArrayName}`} */["$" + typedArray] = bound;
 			}
 		}
 	});
@@ -93796,8 +93743,8 @@ var require_which_typed_array = /* @__PURE__ */ __commonJSMin(((exports, module)
 		var arr = new g[typedArray]();
 		var fn = arr.slice || arr.set;
 		if (fn) {
-			var bound = callBind(fn);
-			cache["$" + typedArray] = bound;
+			var bound = /** @type {typeof BoundSlice | typeof BoundSet} */ (callBind(fn));
+			cache /** @type {`$${TypedArrayName}`} */["$" + typedArray] = bound;
 		}
 	});
 	/** @type {(value: object) => false | TypedArrayName} */
@@ -93808,9 +93755,10 @@ var require_which_typed_array = /* @__PURE__ */ __commonJSMin(((exports, module)
 			/** @param {Getter} getter @param {`$${TypedArrayName}`} typedArray */
 			function(getter, typedArray) {
 				if (!found) try {
-					if ("$" + getter(value) === typedArray) found = $slice(typedArray, 1);
+					if ("$" + getter(value) === typedArray) found = /** @type {TypedArrayName} */ ($slice(typedArray, 1));
 				} catch (e) {}
 			}
+			/** @type {Record<`$${TypedArrayName}`, Getter>} */
 		);
 		return found;
 	}
@@ -93823,9 +93771,10 @@ var require_which_typed_array = /* @__PURE__ */ __commonJSMin(((exports, module)
 			function(getter, name) {
 				if (!found) try {
 					getter(value);
-					found = $slice(name, 1);
+					found = /** @type {TypedArrayName} */ ($slice(name, 1));
 				} catch (e) {}
 			}
+			/** @type {Record<`$${TypedArrayName}`, Getter>} */
 		);
 		return found;
 	}
@@ -94980,7 +94929,7 @@ var require_safe_array_concat = /* @__PURE__ */ __commonJSMin(((exports, module)
 	var isConcatSpreadable = require_shams$1()() && Symbol.isConcatSpreadable;
 	/** @type {never[]} */ var empty = [];
 	var $concatApply = isConcatSpreadable ? callBind.apply($concat, empty) : null;
-	var isArray = isConcatSpreadable ? require_isarray$1() : null;
+	var isArray = isConcatSpreadable ? require_isarray$1() /** @type {(value: unknown) => value is unknown[]} */ : null;
 	/** @type {import('.')} */
 	module.exports = isConcatSpreadable ? function safeArrayConcat(item) {
 		for (var i = 0; i < arguments.length; i += 1) {
@@ -95183,10 +95132,18 @@ var require_is_regex = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		/** @type {import('.')} */
 		fn = function isRegex(value) {
 			if (!value || typeof value !== "object") return false;
-			var descriptor = gOPD(value, "lastIndex");
+			var descriptor = /** @type {NonNullable<typeof gOPD>} */ gOPD(
+				value,
+				"lastIndex"
+				/** @type {{ lastIndex?: unknown }} */
+			);
 			if (!(descriptor && hasOwn(descriptor, "value"))) return false;
 			try {
-				$exec(value, badStringifier);
+				$exec(
+					value /** @type {string} */,
+					badStringifier
+					/** @type {unknown} */
+				);
 			} catch (e) {
 				return e === isRegexMarker;
 			}
@@ -95272,7 +95229,7 @@ var require_GetV = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/** @type {import('./GetV')} */
 	module.exports = function GetV(V, P) {
 		if (!isPropertyKey(P)) throw new $TypeError("Assertion failed: P is not a Property Key, got " + inspect(P));
-		return V[P];
+		return (/** @type {Record<typeof P, unknown>} */ V[P]);
 	};
 }));
 // node_modules/es-abstract-get/GetMethod.js
@@ -95311,7 +95268,7 @@ var require_es2015 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			method = O[methodNames[i]];
 			if (isCallable(method)) {
 				result = method.call(O);
-				if (isPrimitive(result)) return result;
+				if (isPrimitive(result)) return result /** @type {primitiveES6} */;
 			}
 		}
 		throw new $TypeError("No default value");
@@ -95319,7 +95276,7 @@ var require_es2015 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var GetMethod = require_GetMethod();
 	/** @type {import('./es2015')} */
 	module.exports = function ToPrimitive(input) {
-		if (isPrimitive(input)) return input;
+		if (isPrimitive(input)) return input /** @type {primitiveES6} */;
 		/** @type {'default' | 'string' | 'number'} */
 		var hint = "default";
 		if (arguments.length > 1) {
@@ -95328,15 +95285,19 @@ var require_es2015 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		var exoticToPrim;
 		if (hasSymbols) {
-			if (Symbol.toPrimitive) exoticToPrim = GetMethod(input, Symbol.toPrimitive);
+			if (Symbol.toPrimitive) exoticToPrim = GetMethod(
+				input,
+				Symbol.toPrimitive
+				/** @type {{ [k in SymbolConstructor['toPrimitive']]?: Function }} */
+			);
 			else if (isSymbol(input)) exoticToPrim = Symbol.prototype.valueOf;
 		}
 		if (typeof exoticToPrim !== "undefined") {
 			var result = exoticToPrim.call(input, hint);
-			if (isPrimitive(result)) return result;
+			if (isPrimitive(result)) return result /** @type {primitiveES6} */;
 			throw new $TypeError("unable to convert exotic object to primitive");
 		}
-		if (hint === "default" && (isDate(input) || isSymbol(input))) hint = "string";
+		if (hint === "default" && (isDate(input) || isSymbol(input))) hint = /** @type {const} */ ("string");
 		return OrdinaryToPrimitive(input, hint === "default" ? "number" : hint);
 	};
 }));
@@ -96563,7 +96524,7 @@ var require_which_collection = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	var isWeakMap = require_is_weakmap();
 	var isWeakSet = require_is_weakset();
 	/** @type {import('.')} */
-	module.exports = function whichCollection(value) {
+	module.exports = function whichCollection(/** @type {unknown} */ value) {
 		if (value && typeof value === "object") {
 			if (isMap(value)) return "Map";
 			if (isSet(value)) return "Set";
@@ -96582,7 +96543,7 @@ var require_isarray = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 }));
 // node_modules/is-weakref/index.js
 var require_is_weakref = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	var $deref = require_call_bound()("WeakRef.prototype.deref", true);
+	var $deref = /** @type {<T extends WeakKey>(thisArg: WeakRef<T>) => T | undefined} */ (require_call_bound()("WeakRef.prototype.deref", true));
 	/** @type {import('.')} */
 	module.exports = typeof WeakRef === "undefined" ? function isWeakRef(_value) {
 		return false;
@@ -96643,13 +96604,13 @@ var require_is_document_all = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	var ddaClass = "[object HTMLAllCollection]";
 	/** @type {(() => false) | ((value: unknown) => value is HTMLAllCollection)} */
 	var isDDA = function isDocumentDotAll() {
-		return false;
+		return false /** @type {const} */;
 	};
 	if (typeof document === "object") {
-		if (toStr(document.all) === toStr(document.all)) isDDA = (function isDocumentDotAll(value) {
+		if (toStr(document.all) === toStr(document.all)) isDDA = /** @type {import('.')} */ (function isDocumentDotAll(value) {
 			if ((isIE68 || !value) && (typeof value === "undefined" || typeof value === "object")) try {
 				var str = toStr(value);
-				return (str === ddaClass || str === objectClass) && value("") == null;
+				return (str === ddaClass || str === objectClass) && /** @type {Function} */ value("") == null;
 			} catch (e) {}
 			return false;
 		});
@@ -96684,7 +96645,7 @@ var require_implementation$2 = /* @__PURE__ */ __commonJSMin(((exports, module) 
 		if (functionsHaveNames && hasOwn(this, "name")) return this.name;
 		if (this === functionProto) return "";
 		var match = $stringMatch($functionToString(this), regex);
-		return match && match[1];
+		return match && match[1] /** @type {string} */;
 	};
 }));
 // node_modules/function.prototype.name/polyfill.js
@@ -96740,7 +96701,7 @@ var require_function_prototype_name = /* @__PURE__ */ __commonJSMin(((exports, m
 }));
 // node_modules/generator-function/index.js
 var require_generator_function = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const cached = function* () {}.constructor;
+	const cached = /** @type {GeneratorFunctionConstructor} */ (function* () {}.constructor);
 	/** @type {import('.')} */
 	module.exports = () => cached;
 }));
@@ -96765,7 +96726,7 @@ var require_is_generator_function = /* @__PURE__ */ __commonJSMin(((exports, mod
 }));
 // node_modules/async-function/index.js
 var require_async_function = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const cached = async function() {}.constructor;
+	const cached = /** @type {import('.').AsyncFunctionConstructor} */ (async function() {}.constructor);
 	/** @type {import('.')} */
 	module.exports = () => cached;
 }));
@@ -96841,7 +96802,10 @@ var require_which_builtin_type = /* @__PURE__ */ __commonJSMin(((exports, module
 			if (isKnownBuiltin(tag)) return tag;
 		}
 		if (typeof value.constructor === "function") {
-			var constructorName = name(value.constructor);
+			var constructorName = name(
+				value.constructor
+				/** @type {Parameters<name>[0]} */
+			);
 			if (isKnownBuiltin(constructorName)) return constructorName;
 		}
 		return "Object";
@@ -96943,7 +96907,7 @@ var require_typed_array_length = /* @__PURE__ */ __commonJSMin(((exports, module
 	var getters = { __proto__: null };
 	var oDP = Object.defineProperty;
 	if (gOPD) {
-		var getLength = function(x) {
+		var getLength = /** @type {TypedArrayLengthGetter} */ function(x) {
 			return x.length;
 		};
 		forEach(
@@ -96955,12 +96919,12 @@ var require_typed_array_length = /* @__PURE__ */ __commonJSMin(((exports, module
 					var Proto = TA.prototype;
 					var descriptor = gOPD(Proto, "length");
 					if (!descriptor) descriptor = gOPD(gPO(Proto), "length");
-					if (descriptor && descriptor.get) getters["$" + typedArray] = callBind(descriptor.get);
+					if (descriptor && descriptor.get) getters /** @type {`$${import('.').TypedArrayName}`} */["$" + typedArray] = callBind(descriptor.get);
 					else if (oDP) {
 						var arr = new global[typedArray](2);
 						descriptor = gOPD(arr, "length");
 						if (descriptor && descriptor.configurable) oDP(arr, "length", { value: 3 });
-						if (arr.length === 2) getters["$" + typedArray] = getLength;
+						if (arr.length === 2) getters /** @type {`$${import('.').TypedArrayName}`} */["$" + typedArray] = getLength;
 					}
 				}
 			}
@@ -99190,7 +99154,7 @@ function streamExtractExternal(url_1, directory_1) {
 				}
 				resolve({ sha256Digest: `sha256:${sha256Digest}` });
 			};
-			if (isZip && !skipDecompress) passThrough.pipe(import_unzip.Extract({ path: directory })).on("close", onClose).on("error", onError);
+			if (isZip && !skipDecompress) passThrough.pipe(import_unzip.default.Extract({ path: directory })).on("close", onClose).on("error", onError);
 			else {
 				const filePath = path$1.join(directory, fileName);
 				const writeStream = fs.createWriteStream(filePath);
