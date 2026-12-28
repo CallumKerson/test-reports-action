@@ -7,7 +7,7 @@ node = "24.24.0"
 "npm:oxlint" = { depends = "aube", "version" = "1.99.0" }
 # oxlint runs tsgolint for its type-aware rules
 "npm:oxlint-tsgolint" = { depends = "aube", "version" = "7.1.2000" }
-oxfmt = { depends = "aube", "version" = "0.83.0" }
+oxfmt = { depends = "aube", "version" = "0.84.0" }
 rumdl = "v0.4.3"
 # arbitre runs shellcheck over workflow run: scripts
 shellcheck = "0.12.0"
