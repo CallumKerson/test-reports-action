@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.2](https://github.com/CallumKerson/test-reports-action/compare/v0.3.1...v0.3.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#192](https://github.com/CallumKerson/test-reports-action/issues/192)) ([b8435df](https://github.com/CallumKerson/test-reports-action/commit/b8435df95ea97facf5d0f6df4250e58180434c4b))
+* **deps:** lock file maintenance ([#206](https://github.com/CallumKerson/test-reports-action/issues/206)) ([a617706](https://github.com/CallumKerson/test-reports-action/commit/a6177067c5cc1981e038c2f334549191976de024))
+* **deps:** lock file maintenance ([#207](https://github.com/CallumKerson/test-reports-action/issues/207)) ([c84e3b3](https://github.com/CallumKerson/test-reports-action/commit/c84e3b3ad3d41264c9b7ca79f9c2c7893da821c7))
+* **deps:** update dependency fast-xml-parser to v5.12.2 ([#200](https://github.com/CallumKerson/test-reports-action/issues/200)) ([3acc867](https://github.com/CallumKerson/test-reports-action/commit/3acc8678654c39676173f5bb1eea8bc84298470e))
+
 ## [0.3.1](https://github.com/CallumKerson/test-reports-action/compare/v0.3.0...v0.3.1) (2026-12-22)
 
 
